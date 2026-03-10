@@ -1,0 +1,14 @@
+flask
+flask-cors
+python-dotenv
+pdfplumber
+PyPDF2
+python-pptx
+openai>=1.0.0
+requests
+pandas
+matplotlib
+jupyter
+Pillow
+pytesseract
+gunicorn
