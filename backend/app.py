@@ -28,7 +28,7 @@ app.config["MAX_CONTENT_LENGTH"] = int(
     os.getenv("MAX_CONTENT_LENGTH", 16 * 1024 * 1024)
 )
 
-ALLOWED_EXTENSIONS = {".pdf", ".pptx", ".ppt", ".jpg", ".jpeg", ".png"}
+ALLOWED_EXTENSIONS = {".pdf", ".pptx", ".ppt", ".jpg", ".jpeg", ".png", ".txt"}
 
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 

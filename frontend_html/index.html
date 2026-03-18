@@ -1,158 +1,465 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCQ Generator</title>
+    <title>MCQ Generator | AI Assisted</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: var(--bg-color);
+            color: var(--text-main);
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            padding: 20px;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
         }
 
         .container {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
             max-width: 600px;
             width: 100%;
-            padding: 40px;
-        }
-
-        h1 {
-            color: #333;
-            margin-bottom: 30px;
-            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 1.5rem;
         }
 
         label {
             display: block;
-            color: #555;
-            font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 0.95rem;
         }
 
         input[type="text"],
         input[type="number"],
-        textarea,
         select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-            transition: border-color 0.3s;
+            padding: 0.75rem 1rem;
+            background-color: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.2s ease;
         }
 
         input[type="text"]:focus,
         input[type="number"]:focus,
-        textarea:focus,
         select:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
         }
 
-        textarea {
-            resize: vertical;
-            min-height: 100px;
+        .file-upload-wrapper {
+            position: relative;
+            background-color: #0f172a;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        button {
+        .file-upload-wrapper:hover {
+            border-color: #3b82f6;
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .file-upload-selected {
+            color: var(--success);
+            font-weight: 600;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
             color: white;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
+            border-radius: 8px;
+            font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.4);
         }
 
-        button:hover {
+        .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
         }
 
-        button:active {
-            transform: translateY(0);
+        .btn-primary:disabled {
+            background: var(--surface-hover);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Results Display */
+        #results {
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 800px;
+            display: none;
+        }
+
+        .mcq-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+        }
+
+        .mcq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .mcq-options {
+            list-style-type: none;
+        }
+
+        .mcq-option {
+            background-color: #0f172a;
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .mcq-option.correct {
+            border-color: var(--success);
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            font-weight: 500;
+        }
+
+        .mcq-explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        
+        .status-message {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>📝 MCQ Generator</h1>
-        
+
+    <div class="header">
+        <h1>Intelligent MCQ Creator</h1>
+        <p>Transform your documents into interactive quizzes instantly</p>
+    </div>
+
+    <div class="container" id="formContainer">
         <form id="mcqForm">
             <div class="form-group">
-                <label for="topic">Topic</label>
-                <input type="text" id="topic" placeholder="Enter topic" required>
+                <label>Upload Document (PDF, PPTX, Image)</label>
+                <div class="file-upload-wrapper" id="dropZone">
+                    <input type="file" id="fileUpload" accept=".pdf,.pptx,.ppt,.jpg,.jpeg,.png" required>
+                    <div class="file-upload-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 10px; color: #3b82f6;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg><br>
+                        Drag & Drop your file here or click to browse
+                    </div>
+                    <div class="file-upload-selected" id="fileNameDisplay"></div>
+                </div>
+            </div>
+
+            <div class="form-group" style="display: flex; gap: 1rem;">
+                <div style="flex: 1;">
+                    <label for="numQuestions">Number of Questions</label>
+                    <input type="number" id="numQuestions" min="1" max="30" value="5" required>
+                </div>
+                <div style="flex: 1;">
+                    <label for="difficulty">Difficulty Level</label>
+                    <select id="difficulty" required>
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
             </div>
 
             <div class="form-group">
-                <label for="numQuestions">Number of Questions</label>
-                <input type="number" id="numQuestions" min="1" max="50" value="5" required>
+                <label for="topic">Specific Topic Focus (Optional)</label>
+                <input type="text" id="topic" placeholder="e.g. Machine Learning, Biology">
             </div>
 
-            <div class="form-group">
-                <label for="difficulty">Difficulty Level</label>
-                <select id="difficulty" required>
-                    <option value="">Select difficulty</option>
-                    <option value="easy">Easy</option>
-                    <option value="medium">Medium</option>
-                    <option value="hard">Hard</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="context">Context/Description</label>
-                <textarea id="context" placeholder="Enter any additional context..."></textarea>
-            </div>
-
-            <button type="submit">Generate MCQ</button>
+            <button type="submit" id="submitBtn" class="btn-primary">
+                <span id="btnText">Generate Magic ✨</span>
+                <div class="spinner" id="btnSpinner"></div>
+            </button>
+            <div id="statusMessage" class="status-message"></div>
         </form>
     </div>
+
+    <div id="results">
+        <div class="header">
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem; color: #fff;">Your Generated Quiz</h2>
+            <p id="quizMeta" style="color: var(--text-muted);"></p>
+        </div>
+        <div id="questionsContainer"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:5000';
+        
+        // File upload UI logic
+        const fileInput = document.getElementById('fileUpload');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files.length > 0) {
+                fileNameDisplay.textContent = `Selected: ${this.files[0].name}`;
+                fileNameDisplay.style.display = 'block';
+            } else {
+                fileNameDisplay.style.display = 'none';
+            }
+        });
+
+        // Form Submission Logic
+        document.getElementById('mcqForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const statusMessage = document.getElementById('statusMessage');
+            
+            const file = fileInput.files[0];
+            const numQuestions = document.getElementById('numQuestions').value;
+            const difficulty = document.getElementById('difficulty').value;
+            const topic = document.getElementById('topic').value;
+
+            if (!file) {
+                alert('Please select a file first.');
+                return;
+            }
+
+            // Set Loading State
+            submitBtn.disabled = true;
+            btnText.style.display = 'none';
+            btnSpinner.style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+
+            try {
+                // Step 1: Upload File
+                statusMessage.textContent = 'Uploading and analyzing document...';
+                
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                const uploadRes = await fetch(`${API_BASE}/api/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const uploadData = await uploadRes.json();
+                
+                if (!uploadData.success) {
+                    throw new Error(uploadData.error || 'Failed to upload document.');
+                }
+
+                const fileId = uploadData.file_id;
+
+                // Step 2: Generate MCQs
+                statusMessage.textContent = `Generating ${numQuestions} questions using AI... (This may take a minute)`;
+                
+                const generateRes = await fetch(`${API_BASE}/api/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        file_id: fileId,
+                        num_questions: parseInt(numQuestions),
+                        difficulty: difficulty,
+                        topic: topic
+                    })
+                });
+
+                const generateData = await generateRes.json();
+
+                if (!generateData.success) {
+                    throw new Error(generateData.error || 'Failed to generate MCQs.');
+                }
+
+                // Step 3: Render MCQs
+                // Keep the success message visible by not clearing it in finally!
+                statusMessage.textContent = 'Success! Rendering your quiz...';
+                setTimeout(() => {
+                    statusMessage.textContent = '';
+                }, 3000);
+                
+                renderQuiz(generateData);
+
+            } catch (error) {
+                console.error('Error:', error);
+                statusMessage.style.color = 'var(--error)';
+                statusMessage.innerHTML = `<strong>Error:</strong> ${error.message}`;
+            } finally {
+                // Reset Loading State
+                submitBtn.disabled = false;
+                btnText.style.display = 'inline';
+                btnSpinner.style.display = 'none';
+            }
+        });
+
+        function renderQuiz(data) {
+            const resultsDiv = document.getElementById('results');
+            const container = document.getElementById('questionsContainer');
+            const meta = document.getElementById('quizMeta');
+            
+            container.innerHTML = '';
+            meta.textContent = `${data.total} Questions • Difficulty: ${data.difficulty.charAt(0).toUpperCase() + data.difficulty.slice(1)} • Topic: ${data.topic || 'General'}`;
+            
+            data.questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'mcq-card';
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'mcq-question';
+                questionText.textContent = `${index + 1}. ${q.question}`;
+                card.appendChild(questionText);
+                
+                const optionsList = document.createElement('ul');
+                optionsList.className = 'mcq-options';
+                
+                // Assuming q.options is an object like {"A": "...", "B": "..."}
+                for (const [key, value] of Object.entries(q.options)) {
+                    const li = document.createElement('li');
+                    li.className = 'mcq-option';
+                    if (key === q.correct_answer) {
+                        li.classList.add('correct');
+                        li.innerHTML = `<strong>${key}:</strong> ${value} (Correct Answer)`;
+                    } else {
+                        li.innerHTML = `<strong>${key}:</strong> ${value}`;
+                    }
+                    optionsList.appendChild(li);
+                }
+                card.appendChild(optionsList);
+                
+                if (q.explanation) {
+                    const explanation = document.createElement('div');
+                    explanation.className = 'mcq-explanation';
+                    explanation.innerHTML = `<strong>Explanation:</strong> ${q.explanation}`;
+                    card.appendChild(explanation);
+                }
+                
+                container.appendChild(card);
+            });
+            
+            resultsDiv.style.display = 'block';
+            
+            // Smooth scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
 </body>
 </html>
-<script>
-    document.getElementById('mcqForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const formData = new FormData();
-        formData.append('topic', document.getElementById('topic').value);
-        formData.append('numQuestions', document.getElementById('numQuestions').value);
-        formData.append('difficulty', document.getElementById('difficulty').value);
-        formData.append('context', document.getElementById('context').value);
-        
-        // Add file upload support
-        const fileInput = document.getElementById('fileUpload');
-        if (fileInput && fileInput.files.length > 0) {
-            formData.append('file', fileInput.files[0]);
-        }
-        
-        fetch('/api/generate-mcq', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => console.log('Success:', data))
-        .catch(error => console.error('Error:', error));
-    });
-</script>

@@ -158,6 +158,8 @@ def get_file_type(filename: str) -> str:
         return "pptx"
     elif ext in (".jpg", ".jpeg", ".png"):
         return "image"
+    elif ext == ".txt":
+        return "text"
     else:
         raise ValueError(f"Unsupported file type: {ext}")
 
@@ -178,6 +180,9 @@ def process_document(file_path: str, filename: str) -> dict:
         text = extract_text_from_pptx(file_path)
     elif file_type == "image":
         text = extract_text_from_image(file_path)
+    elif file_type == "text":
+        with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+            text = f.read()
     else:
         raise ValueError(f"Unsupported file type: {file_type}")
 
